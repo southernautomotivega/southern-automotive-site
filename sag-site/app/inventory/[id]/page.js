@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Gauge, Settings, Fuel, Car, CalendarCheck, Phone, ArrowLeft, Cog, Hash, ExternalLink, Disc } from "lucide-react";
 import { getVehicles, estimatePayment } from "@/lib/vehicles";
-import Reveal from "@/components/motion/Reveal";
+import PhotoGallery from "@/components/PhotoGallery";
 
 export async function generateMetadata({ params }) {
   const vehicles = await getVehicles();
@@ -25,27 +25,34 @@ export default async function VehicleDetailPage({ params }) {
           <ArrowLeft size={15} /> Back to Inventory
         </Link>
 
-        <Reveal className="rounded-[10px] shadow-card bg-white overflow-hidden">
-          <div className="relative h-[260px] sm:h-[360px] bg-gradient-to-br from-navy800 to-navy600 flex items-center justify-center overflow-hidden">
-            {v.image ? (
-              <Image
-                src={v.image}
-                alt={`${v.year} ${v.make} ${v.model}`}
-                fill
-                sizes="(max-width: 896px) 100vw, 896px"
-                className="object-cover"
-                priority
-              />
-            ) : (
+        <div className="rounded-[10px] shadow-card bg-white overflow-hidden">
+          {v.images.length > 0 ? (
+            <PhotoGallery images={v.images} alt={`${v.year} ${v.make} ${v.model}`}>
+              <span className="absolute top-4 left-4 text-xs font-semibold px-2.5 py-1.5 rounded bg-[rgba(16,26,48,0.85)] text-brandGold">
+                {v.type}
+              </span>
+              {v.sold && (
+                <span className="absolute top-4 right-4 text-xs font-bold tracking-[0.14em] px-3 py-1.5 rounded bg-brandOrange text-white">
+                  SOLD
+                </span>
+              )}
+            </PhotoGallery>
+          ) : (
+            <div className="relative h-[260px] sm:h-[360px] bg-gradient-to-br from-navy800 to-navy600 flex items-center justify-center overflow-hidden">
               <div className="flex flex-col items-center gap-3">
                 <Image src="/logo.png" alt="Southern Automotive Group" width={280} height={132} className="h-14 sm:h-16 w-auto opacity-90" />
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brandGold">Photos Coming Soon</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brandGold">{v.sold ? "Sold" : "Photos Coming Soon"}</span>
               </div>
-            )}
-            <span className="absolute top-4 left-4 text-xs font-semibold px-2.5 py-1.5 rounded bg-[rgba(16,26,48,0.85)] text-brandGold">
-              {v.type}
-            </span>
-          </div>
+              <span className="absolute top-4 left-4 text-xs font-semibold px-2.5 py-1.5 rounded bg-[rgba(16,26,48,0.85)] text-brandGold">
+                {v.type}
+              </span>
+              {v.sold && (
+                <span className="absolute top-4 right-4 text-xs font-bold tracking-[0.14em] px-3 py-1.5 rounded bg-brandOrange text-white">
+                  SOLD
+                </span>
+              )}
+            </div>
+          )}
 
           <div className="p-6 sm:p-8">
             <h1 className="font-display text-3xl sm:text-4xl font-semibold text-navy900 mb-1">
@@ -118,20 +125,35 @@ export default async function VehicleDetailPage({ params }) {
               </div>
             )}
 
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Link
-                href={`/contact?vehicle=${encodeURIComponent(`${v.year} ${v.make} ${v.model} (Stock #${v.stock})`)}`}
-                className="flex-1 text-white font-semibold px-5 py-3 rounded-lg hover:opacity-90 transition focus-ring flex items-center justify-center gap-2 bg-brandOrange"
-              >
-                <CalendarCheck size={16} /> Ask About This Vehicle
-              </Link>
-              <a
-                href="tel:+17627997108"
-                className="flex-1 font-semibold px-5 py-3 rounded-lg hover:bg-black/5 transition focus-ring flex items-center justify-center gap-2 border border-borderTan text-navy900"
-              >
-                <Phone size={15} /> Call Now
-              </a>
-            </div>
+            {v.sold ? (
+              <div className="rounded-[8px] p-4 mb-2 bg-[#F3EDE2]">
+                <p className="text-sm font-semibold text-navy900 mb-1">This vehicle has been sold.</p>
+                <p className="text-sm text-muted mb-3">Looking for something similar? We&apos;re always adding to the lot.</p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Link href="/inventory" className="flex-1 text-white font-semibold px-5 py-3 rounded-lg hover:opacity-90 transition focus-ring flex items-center justify-center gap-2 bg-brandOrange">
+                    See Available Inventory
+                  </Link>
+                  <a href="tel:+18284766673" className="flex-1 font-semibold px-5 py-3 rounded-lg hover:bg-black/5 transition focus-ring flex items-center justify-center gap-2 border border-borderTan text-navy900">
+                    <Phone size={15} /> Call Now
+                  </a>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link
+                  href={`/contact?vehicle=${encodeURIComponent(`${v.year} ${v.make} ${v.model} (Stock #${v.stock})`)}`}
+                  className="flex-1 text-white font-semibold px-5 py-3 rounded-lg hover:opacity-90 transition focus-ring flex items-center justify-center gap-2 bg-brandOrange"
+                >
+                  <CalendarCheck size={16} /> Ask About This Vehicle
+                </Link>
+                <a
+                  href="tel:+18284766673"
+                  className="flex-1 font-semibold px-5 py-3 rounded-lg hover:bg-black/5 transition focus-ring flex items-center justify-center gap-2 border border-borderTan text-navy900"
+                >
+                  <Phone size={15} /> Call Now
+                </a>
+              </div>
+            )}
 
             <p className="text-xs text-muted mt-6">
               *Payment estimate assumes 9.9% APR over 60 months. Not a financing offer — actual terms depend on credit and lender approval.
@@ -151,7 +173,7 @@ export default async function VehicleDetailPage({ params }) {
               </p>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

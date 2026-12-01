@@ -3,9 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import VehicleCard from "./VehicleCard";
-import Reveal from "@/components/motion/Reveal";
 
-const TYPES = ["All", "Truck", "SUV", "Sedan"];
 
 export default function InventoryClient({ vehicles, full = false, initialQuery = "", initialType = "All" }) {
   const router = useRouter();
@@ -14,6 +12,7 @@ export default function InventoryClient({ vehicles, full = false, initialQuery =
   const [maxPrice, setMaxPrice] = useState(35000);
   const [sort, setSort] = useState("default");
   const [saved, setSaved] = useState(new Set());
+  const TYPES = useMemo(() => ["All", ...new Set(vehicles.map((v) => v.type))], [vehicles]);
 
   // Load saved vehicles from localStorage on mount (client-only)
   useEffect(() => {
@@ -42,13 +41,14 @@ export default function InventoryClient({ vehicles, full = false, initialQuery =
     }
     if (sort === "priceAsc") list = [...list].sort((a, b) => a.price - b.price);
     if (sort === "priceDesc") list = [...list].sort((a, b) => b.price - a.price);
+    list = [...list.filter((v) => !v.sold), ...list.filter((v) => v.sold)];
     if (!full) list = list.slice(0, 4);
     return list;
   }, [vehicles, typeFilter, maxPrice, sort, query, full]);
 
   return (
     <div className="font-body">
-      <Reveal className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
         <div>
           <p className="text-xs font-bold tracking-[0.14em] uppercase mb-2 text-brandOrange">
             {full ? "Full lot" : "Just arrived"}
@@ -59,7 +59,7 @@ export default function InventoryClient({ vehicles, full = false, initialQuery =
           <p className="text-sm mt-1 text-muted">
             {full
               ? `${filtered.length} vehicle${filtered.length === 1 ? "" : "s"} match your search`
-              : "Swap these placeholders for your real inventory feed when it's ready."}
+              : "Straight from our lot in Clayton. Call or stop by to see them in person."}
           </p>
         </div>
         {!full && (
@@ -70,7 +70,7 @@ export default function InventoryClient({ vehicles, full = false, initialQuery =
             View all inventory →
           </button>
         )}
-      </Reveal>
+      </div>
 
       {full && (
         <div className="p-4 flex flex-col gap-4 mb-8 rounded-[10px] bg-white border border-borderTan sticky top-[64px] z-10">
@@ -135,11 +135,11 @@ export default function InventoryClient({ vehicles, full = false, initialQuery =
           <a href="/contact" className="font-semibold underline text-brandOrange">tell us what you're after</a>.
         </div>
       ) : (
-        <Reveal as="div" stagger y={16} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {filtered.map((v) => (
             <VehicleCard key={v.id} v={v} saved={saved} onToggleSave={toggleSave} />
           ))}
-        </Reveal>
+        </div>
       )}
 
       {full && (

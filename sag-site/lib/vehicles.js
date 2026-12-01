@@ -19,23 +19,35 @@
 // --------------------------------------------------------------------------
 
 const VEHICLES = [
-  { id: 1, stock: "SAG1001", vin: "1FTEW1EP0KFA00001", year: 2019, make: "Ford", model: "F-150 XLT", price: 27995, miles: 58200, type: "Truck", trans: "Automatic", fuel: "Gas" },
-  { id: 2, stock: "SAG1002", vin: "2T3P1RFV0LC000002", year: 2020, make: "Toyota", model: "RAV4 XLE", price: 24450, miles: 41300, type: "SUV", trans: "Automatic", fuel: "Gas" },
-  { id: 3, stock: "SAG1003", vin: "3GCUKREC0JG000003", year: 2018, make: "Chevrolet", model: "Silverado 1500", price: 25995, miles: 71900, type: "Truck", trans: "Automatic", fuel: "Gas" },
-  { id: 4, stock: "SAG1004", vin: "1HGCV1F30MA000004", year: 2021, make: "Honda", model: "Accord Sport", price: 21900, miles: 33500, type: "Sedan", trans: "Automatic", fuel: "Gas" },
-  { id: 5, stock: "SAG1005", vin: "1C4HJXDG0HW000005", year: 2017, make: "Jeep", model: "Wrangler Unlimited", price: 26500, miles: 62100, type: "SUV", trans: "Manual", fuel: "Gas" },
-  { id: 6, stock: "SAG1006", vin: "3GTU2NEC0KG000006", year: 2019, make: "GMC", model: "Sierra 1500 SLE", price: 28995, miles: 49700, type: "Truck", trans: "Automatic", fuel: "Gas" },
-  { id: 7, stock: "SAG1007", vin: "4S4BTANC0L3000007", year: 2020, make: "Subaru", model: "Outback Premium", price: 23400, miles: 38900, type: "SUV", trans: "Automatic", fuel: "Gas" },
-  { id: 8, stock: "SAG1008", vin: "1N4BL4BV0JC000008", year: 2018, make: "Nissan", model: "Altima SV", price: 16995, miles: 54200, type: "Sedan", trans: "Automatic", fuel: "Gas" },
-  { id: 9, stock: "SAG1009", vin: "1C4RJKBG0RC000009", year: 2024, make: "Jeep", model: "Grand Cherokee 4xe", price: 26995, miles: 46322, type: "SUV", trans: "Automatic", fuel: "Hybrid", image: "/vehicles/jeep-grand-cherokee-4xe.jpg" },
+  {
+    id: 1, stock: "1001", vin: "1FD8W3HT1HEC73248", year: 2017, make: "Ford", model: "F-350 Super Duty Lariat",
+    price: 28995, miles: 177844, type: "Truck",
+    engine: "6.7L Power Stroke V8 Turbo Diesel", drivetrain: "4WD", fuel: "Diesel", trans: "Automatic",
+    photos: 12,
+    description: "Crew cab Lariat with a steel flatbed, dual rear wheels, and four-wheel drive, powered by the 6.7L Power Stroke turbo diesel. Inside, the Lariat trim brings leather seating with heated and cooled front seats, power-adjustable front seats and pedals, dual-zone climate control, the Sync 3 touchscreen, and a Sony premium audio system, plus tubular side steps and a 110-volt household outlet. Ready for work, and comfortable enough for the road.",
+  },
+  {
+    id: 2, stock: "1002", vin: "3GTU2NEC0JG169914", year: 2018, make: "GMC", model: "Sierra 1500 SLT",
+    price: 23995, miles: 132434, type: "Truck", drivetrain: "4WD", fuel: "Gas",
+    photos: 10,
+    description: "Crew cab SLT Texas Edition with four-wheel drive. One owner, no accidents. Leather seating with heated front seats, a touchscreen radio with Apple CarPlay, a tonneau cover, and step bars. Aftermarket upgrades include a camshaft and lifters, long-tube headers, and a full exhaust system. Ask us about the modifications.",
+  },
+  {
+    id: 3, stock: "1003", vin: "KM8NUDCC8BU162375", year: 2011, make: "Hyundai", model: "Veracruz",
+    price: 2995, miles: 268453, type: "SUV", sold: true, photos: 1,
+  },
+  {
+    id: 4, stock: "1004", vin: "1C4RJYB60R8956131", year: 2024, make: "Jeep", model: "Grand Cherokee Limited 4xe",
+    price: 26995, miles: 58905, type: "SUV", drivetrain: "4WD", fuel: "Plug-in Hybrid", trans: "Automatic",
+    image: "/vehicles/jeep-grand-cherokee-4xe.jpg",
+    description: "Plug-in hybrid Limited with four-wheel drive. Two owners and in great shape. Leather seating with heated and cooled front seats and heated rear seats, a full panoramic sunroof, power liftgate, Apple CarPlay, a wireless charging pad, and a digital instrument cluster.",
+  },
 ];
 
-// NOTE: the sample VINs above are placeholders (not real vehicles), so their
-// auto-decode results are unreliable — that's why trans/fuel are filled in
-// manually below as a safety net. Once you replace a listing with a real
-// VIN, you can delete its manual `trans`/`fuel` and let auto-decode fill
-// them in correctly — or just leave your manual values in place if you'd
-// rather not think about it. Either way works.
+// HOW TO ADD A VEHICLE: copy one block above, change the values, and put your
+// photos in public/vehicles/<stock>/ named 01.jpg, 02.jpg, 03.jpg ... then set
+// photos: <how many>. Add  sold: true  to show the SOLD badge.
+// Fields you leave out (engine, trans, drivetrain, fuel) fill in from the VIN.
 
 const DRIVE_TYPE_MAP = {
   "4WD/4-Wheel Drive/4x4": "4WD",
@@ -81,10 +93,22 @@ async function decodeVin(vin) {
 //   const list = data.vehicles.map(v => ({ ...v, /* map Frazer's field names to ours if needed */ }));
 //   return Promise.all(list.map(async (v) => ({ ...(await decodeVin(v.vin)), ...v })));
 // }
+function withImages(v) {
+  const pad = (n) => String(n).padStart(2, "0");
+  const images = v.photos
+    ? Array.from({ length: v.photos }, (_, i) => `/vehicles/${v.stock}/${pad(i + 1)}.jpg`)
+    : v.image
+    ? [v.image]
+    : [];
+  return { ...v, images, image: images[0] };
+}
+
 export async function getVehicles() {
-  return Promise.all(
-    VEHICLES.map(async (v) => ({ ...(await decodeVin(v.vin)), ...v }))
+  const list = await Promise.all(
+    VEHICLES.map(async (v) => withImages({ ...(await decodeVin(v.vin)), ...v }))
   );
+  // Sold vehicles always sit at the end of the lot
+  return [...list.filter((v) => !v.sold), ...list.filter((v) => v.sold)];
 }
 
 export function estimatePayment(price, rate = 0.099, months = 60) {
