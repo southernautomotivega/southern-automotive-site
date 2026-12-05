@@ -28,6 +28,7 @@ html[data-christmas="on"] .xmas-lights::after  { animation: xmas-twinkle-b 1.6s 
 /* ---- Banner ---- */
 .xmas-banner {
   position: relative; z-index: 31;
+  padding-top: env(safe-area-inset-top, 0px); /* keeps text clear of phone notches / status bars */
   background: linear-gradient(180deg, #7f1d1d 0%, #991b1b 100%);
   border-bottom: 1px solid rgba(253, 184, 19, 0.35);
 }

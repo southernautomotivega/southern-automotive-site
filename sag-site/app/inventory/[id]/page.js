@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Gauge, Settings, Fuel, Car, CalendarCheck, Phone, ArrowLeft, Cog, Hash, ExternalLink, Disc } from "lucide-react";
 import { getVehicles, estimatePayment } from "@/lib/vehicles";
 import PhotoGallery from "@/components/PhotoGallery";
+import { CONTACT } from "@/lib/contact";
 
 export async function generateMetadata({ params }) {
   const vehicles = await getVehicles();
@@ -133,7 +134,7 @@ export default async function VehicleDetailPage({ params }) {
                   <Link href="/inventory" className="flex-1 text-white font-semibold px-5 py-3 rounded-lg hover:opacity-90 transition focus-ring flex items-center justify-center gap-2 bg-brandOrange">
                     See Available Inventory
                   </Link>
-                  <a href="tel:+18284766673" className="flex-1 font-semibold px-5 py-3 rounded-lg hover:bg-black/5 transition focus-ring flex items-center justify-center gap-2 border border-borderTan text-navy900">
+                  <a href={`tel:${CONTACT.phoneTel}`} className="flex-1 font-semibold px-5 py-3 rounded-lg hover:bg-black/5 transition focus-ring flex items-center justify-center gap-2 border border-borderTan text-navy900">
                     <Phone size={15} /> Call Now
                   </a>
                 </div>
@@ -147,7 +148,7 @@ export default async function VehicleDetailPage({ params }) {
                   <CalendarCheck size={16} /> Ask About This Vehicle
                 </Link>
                 <a
-                  href="tel:+18284766673"
+                  href={`tel:${CONTACT.phoneTel}`}
                   className="flex-1 font-semibold px-5 py-3 rounded-lg hover:bg-black/5 transition focus-ring flex items-center justify-center gap-2 border border-borderTan text-navy900"
                 >
                   <Phone size={15} /> Call Now
