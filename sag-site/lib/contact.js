@@ -4,7 +4,7 @@ export const CONTACT = {
   legalName: "Southern Automotive Group of Georgia, LLC",
   phoneDisplay: "762-799-7108",
   phoneTel: "+17627997108",
-  email: "Southernautomotivegroupllc@gmail.com",
+  email: "Southernautomotivega@gmail.com",
   street: "1109 Old Highway 441 S",
   cityLine: "Clayton, GA 30525",
   mapsUrl:
