@@ -3,10 +3,13 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Gauge, Settings, Fuel, Heart } from "lucide-react";
 import { estimatePayment } from "@/lib/vehicles";
+import { carfaxLink } from "@/lib/carfax";
+import CarfaxButton from "@/components/CarfaxButton";
 
 export default function VehicleCard({ v, saved, onToggleSave }) {
   const router = useRouter();
   const isSaved = saved.has(v.id);
+  const carfax = carfaxLink(v);
 
   function goToDetail() {
     router.push(`/inventory/${v.id}`);
@@ -69,6 +72,7 @@ export default function VehicleCard({ v, saved, onToggleSave }) {
             View Details
           </button>
         </div>
+        {carfax && <CarfaxButton v={v} stopClick className="self-center" />}
       </div>
     </div>
   );
