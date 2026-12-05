@@ -25,7 +25,7 @@ export default async function VehicleDetailPage({ params }) {
           <ArrowLeft size={15} /> Back to Inventory
         </Link>
 
-        <div className="rounded-[10px] shadow-card bg-white overflow-hidden">
+        <div className="xmas-lights rounded-[10px] shadow-card bg-white overflow-hidden">
           {v.images.length > 0 ? (
             <PhotoGallery images={v.images} alt={`${v.year} ${v.make} ${v.model}`}>
               <span className="absolute top-4 left-4 text-xs font-semibold px-2.5 py-1.5 rounded bg-[rgba(16,26,48,0.85)] text-brandGold">

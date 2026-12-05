@@ -18,7 +18,7 @@ export default function VehicleCard({ v, saved, onToggleSave }) {
       role="link"
       tabIndex={0}
       onKeyDown={(e) => { if (e.key === "Enter") goToDetail(); }}
-      className="overflow-hidden flex flex-col rounded-[10px] shadow-card bg-white font-body cursor-pointer hover:shadow-lg hover:-translate-y-0.5 transition focus-ring"
+      className="xmas-lights overflow-hidden flex flex-col rounded-[10px] shadow-card bg-white font-body cursor-pointer hover:shadow-lg hover:-translate-y-0.5 transition focus-ring"
     >
       <div className="flex items-center justify-center relative h-[150px] bg-gradient-to-br from-navy800 to-navy600 overflow-hidden">
         {v.image ? (
