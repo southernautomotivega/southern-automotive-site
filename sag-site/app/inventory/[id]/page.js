@@ -5,6 +5,8 @@ import { Gauge, Settings, Fuel, Car, CalendarCheck, Phone, ArrowLeft, Cog, Hash,
 import { getVehicles, estimatePayment } from "@/lib/vehicles";
 import PhotoGallery from "@/components/PhotoGallery";
 import { CONTACT } from "@/lib/contact";
+import { carfaxLink } from "@/lib/carfax";
+import CarfaxButton from "@/components/CarfaxButton";
 
 export async function generateMetadata({ params }) {
   const vehicles = await getVehicles();
@@ -108,16 +110,7 @@ export default async function VehicleDetailPage({ params }) {
               </div>
             </div>
 
-            {v.carfaxUrl && (
-              <a
-                href={v.carfaxUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-brandOrange underline mb-8 focus-ring"
-              >
-                View Carfax Report <ExternalLink size={14} />
-              </a>
-            )}
+            {carfaxLink(v) && <CarfaxButton v={v} className="mb-8" />}
 
             {v.description && (
               <div className="mb-8 pb-8 border-b border-borderTan">
